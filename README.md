@@ -19,7 +19,8 @@ It comes in two parts:
 - *Hide completed* toggle, on by default.
 - Fresh data every time you open the Gantt (button click, page reload or switching tabs). The toolbar shows when it was last updated.
 - Works on any member's profile page, not only yours.
-- Read-only: the extension never changes data in Plane.
+- **Download one day's activity**: on your profile's *Activity* tab, Plane's *Download today's activity* button is replaced by a date picker (default: today) and a *Download activity* button. You get `profile-activity-YYYY-MM-DD.csv` for the day you pick.
+- Read-only: the extension never changes data in Plane (the activity export is a POST request, but it only reads).
 - No API key and no hard-coded domain. The extension uses your existing Plane session and only gets access to the instance URLs you add.
 
 ## Install the extension

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Plane Your Work Gantt",
-  "version": "1.0.0",
-  "description": "Adds a cross-project Gantt layout to the \"Your work\" page of self-hosted Plane.",
+  "version": "1.1.0",
+  "description": "Adds a cross-project Gantt layout to the \"Your work\" page of self-hosted Plane, and a day picker for the activity CSV download.",
   "permissions": ["scripting", "storage"],
   "optional_host_permissions": ["https://*/*", "http://*/*"],
   "background": { "service_worker": "background.js" },

@@ -8,6 +8,7 @@ extension/
   background.js    registers gantt.js as a content script on the origins the user added
   options.html/js  settings page: add/remove Plane URLs, requests host permission per origin
   gantt.js         content script: button, data loading, chart rendering
+  activity.js      content script: day picker for the activity CSV download
 exporter/
   export_gantt.py  REST API v1 client + HTML export (standard library only)
   template.html    standalone chart page; data is injected at export time
@@ -17,7 +18,7 @@ exporter/
 
 ### Permissions
 
-The manifest declares no host permissions. When you add `https://plane.example.com` in Options, the extension asks for `https://plane.example.com/*` only. `background.js` then registers `gantt.js` on that origin with `chrome.scripting.registerContentScripts`. If you remove the origin or revoke access, the script is unregistered.
+The manifest declares no host permissions. When you add `https://plane.example.com` in Options, the extension asks for `https://plane.example.com/*` only. `background.js` then registers `gantt.js` and `activity.js` on that origin with `chrome.scripting.registerContentScripts`. If you remove the origin or revoke access, the script is unregistered.
 
 `storage` keeps the origin list (synced) and view preferences. View preferences are kept in the page's `localStorage` under `planeGantt_*` keys.
 
@@ -32,6 +33,16 @@ The manifest declares no host permissions. When you add `https://plane.example.c
 | `GET /api/workspaces/{slug}/user-issues/{userId}/?assignees=…` | work items of the profile tab (`assignees`, `created_by` or `subscriber`), paginated with `cursor=100:{page}:0` |
 
 Workspace slug, user id and tab come from the URL: `/{slug}/profile/{userId}/{assigned|created|subscribed}`. No API key is involved, and only `GET` requests are made.
+
+### Activity download for one day
+
+Plane's *Activity* tab has a *Download today's activity* button (shown on your own profile only). `activity.js` hides it with a CSS class and puts a date input (default today, no future dates) and its own *Download activity* button in its place. The download calls the same endpoint Plane's button uses, with the date you picked:
+
+| Endpoint | Body | Returns |
+|---|---|---|
+| `POST /api/workspaces/{slug}/user-activity/{userId}/export/` | `{"date": "YYYY-MM-DD"}` | CSV of that day's activity |
+
+Don't send `Accept: text/csv`: the API answers 406. The file is saved as `profile-activity-YYYY-MM-DD.csv`. If the page stays open past midnight and you haven't changed the date, it moves to the new day.
 
 ### Freshness
 

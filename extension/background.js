@@ -1,4 +1,4 @@
-// Registers gantt.js as a content script on the Plane instances the user added in Options.
+// Registers gantt.js and activity.js as content scripts on the Plane instances the user added in Options.
 // Host access is requested per origin at runtime, so the extension ships without any hard-coded domain.
 
 const SCRIPT_PREFIX = "plane-gantt-";
@@ -16,7 +16,7 @@ async function sync() {
   await chrome.scripting.registerContentScripts(granted.map((o, i) => ({
     id: SCRIPT_PREFIX + i,
     matches: [o + "/*"],
-    js: ["gantt.js"],
+    js: ["gantt.js", "activity.js"],
     runAt: "document_idle",
   })));
 }
